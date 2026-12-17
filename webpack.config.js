@@ -3,7 +3,6 @@ const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
 const WebpackNotifierPlugin = require('webpack-notifier');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const RemoveEmptyScripts = require('webpack-remove-empty-scripts');
-const CssMinimizerWebpackPlugin = require('css-minimizer-webpack-plugin');
 const autoprefixer = require('autoprefixer');
 const isProduction = process.env.NODE_ENV === 'production';
 const ifProduction = (prodValue, devValue) => (isProduction ? prodValue : devValue);
@@ -126,19 +125,6 @@ module.exports = {
          */
         new WebpackNotifierPlugin({alwaysNotify: true, skipFirstNotification: true}),
 
-        /**
-         * Minimize CSS assets
-         */
-        ifProduction(new CssMinimizerWebpackPlugin({
-            minimizerOptions: {
-                preset: [
-                    "default",
-                    {
-                        discardComments: { removeAll: true },
-                    },
-                ],
-            },
-        }))
 
     ].filter(Boolean),
     devtool: 'source-map',
